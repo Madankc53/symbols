@@ -237,6 +237,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .search-wrap .kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:.68rem;color:var(--ink-soft);border:1px solid var(--rule);border-radius:4px;padding:1px 6px;pointer-events:none;background:var(--cream);}
 .search-suggest{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--white);border:1px solid var(--rule);border-radius:10px;box-shadow:0 12px 32px rgba(92,30,30,.16);overflow:hidden;display:none;z-index:60;max-height:420px;overflow-y:auto;}
 .search-suggest.visible{display:block;}
+.search-wrap input::-webkit-search-cancel-button,.search-wrap input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--ink-soft);font-size:1.25rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.search-clear[hidden]{display:none}
+.search-clear:hover{background:var(--rule);color:var(--maroon-dark)}
+.search-clear:focus-visible{outline:2px solid var(--maroon);outline-offset:1px}
+.search-suggest{max-height:min(360px,60vh)!important}
+.subnav-pills{transition:opacity .15s ease}
+.topnav:has(.search-suggest.visible) .subnav-pills{opacity:.35}
 .search-suggest .ss-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding:10px 16px 4px;position:sticky;top:0;background:var(--white);}
 .search-suggest button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;padding:9px 16px;font-size:.86rem;font-family:'Inter',sans-serif;color:var(--ink);cursor:pointer;}
 .search-suggest button:hover{background:var(--paper);}
@@ -618,6 +626,7 @@ footer{background:var(--maroon-dark);color:rgba(251,243,230,.85);padding:48px 0 
       <div class="search-wrap">
         <span class="icon" aria-hidden="true">🔍</span>
         <input type="search" id="search-input" placeholder="Search symbols…" aria-label="Search national symbols of Nepal" autocomplete="off">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
         <span class="kbd" aria-hidden="true">/</span>
         <div class="search-suggest" id="search-suggest">
           <div class="ss-label">Try searching</div>
@@ -1516,7 +1525,14 @@ const searchTerm = document.getElementById('search-term');
 const searchGrid = document.getElementById('search-grid');
 const allSection = document.getElementById('all-section');
 
+const searchClear = document.getElementById('search-clear');
+function syncClear(){
+  const has = !!searchInput.value;
+  searchClear.hidden = !has;
+  const k = searchInput.parentElement.querySelector('.kbd'); if(k) k.style.display = has ? 'none' : '';
+}
 function runSearch(rawQ){
+  syncClear();
   const q = rawQ.trim().toLowerCase();
   if(!q){
     searchResults.classList.remove('visible');
@@ -1556,13 +1572,23 @@ document.querySelectorAll('.sb-chip').forEach(chip => {
   });
 });
 
+searchClear.addEventListener('click', () => {
+  searchInput.value = ''; runSearch(''); renderSuggestions(''); searchInput.focus();
+});
+searchInput.addEventListener('keydown', (e) => {
+  if(e.key === 'Enter'){ e.preventDefault(); runSearch(searchInput.value); hideSuggestions(); }
+  if(e.key === 'Escape'){
+    e.preventDefault();                                                          // stop the browser's own clear-on-Esc
+    if(suggestBox.classList.contains('visible')){ hideSuggestions(); }           // 1st Esc: close the list
+    else if(searchInput.value){ searchInput.value = ''; runSearch(''); }         // 2nd Esc: clear the text
+    else { searchInput.blur(); }
+  }
+});
 document.addEventListener('keydown', (e) => {
   const tag = (e.target.tagName || '').toLowerCase();
   const typing = tag === 'input' || tag === 'textarea' || e.target.isContentEditable;
   if(e.key === '/' && !typing){ e.preventDefault(); searchInput.focus(); }
-  if(e.key === 'Escape' && document.activeElement === searchInput){
-    searchInput.value = ''; runSearch(''); searchInput.blur(); hideSuggestions();
-  }
+
 });
 
 // ===== Search suggestions dropdown (now lists ALL symbols by default) =====
