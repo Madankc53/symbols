@@ -598,6 +598,39 @@ footer{background:var(--maroon-dark);color:rgba(251,243,230,.85);padding:48px 0 
   .foot-bottom{flex-direction:column;gap:8px;}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;}}
+/* ===== Mobile & responsive polish ===== */
+html,body{overflow-x:clip}
+/* readable text on every featured slide (the Dal Bhat plate is light) */
+.c-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78) 0,rgba(0,0,0,.5) 42%,transparent 82%);pointer-events:none}
+.c-slide .c-body{z-index:1}
+/* category tabs: snap + fade cue while more tabs are off-screen */
+.subnav-pills{scroll-snap-type:x proximity;scroll-padding-inline:18px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
+.subnav-pills.at-end{-webkit-mask-image:none;mask-image:none}
+.subnav-pills .pill{scroll-snap-align:start}
+@media(max-width:700px){.cat-card::after{background:linear-gradient(180deg,rgba(42,36,29,0) 5%,rgba(42,36,29,.6) 40%,rgba(42,36,29,.92) 100%)}}
+@media(max-width:900px){
+  #mobile-cta .cta-row button{min-height:44px}
+  #mobile-cta{padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+  #top-btn{right:14px;bottom:calc(76px + env(safe-area-inset-bottom))}
+  body:has(ins.adsbygoogle[data-anchor-status="displayed"]) #mobile-cta{display:none}
+  body:has(ins.adsbygoogle[data-anchor-status="displayed"]) #top-btn{bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+@media(max-width:640px){
+  nav[aria-label="Breadcrumb"]{padding:6px 16px!important}
+  nav[aria-label="Breadcrumb"] ol{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .site-header{position:static}
+  .topnav-inner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand theme lang" "search search search";gap:8px;padding:8px 16px;align-items:center}
+  .topnav-right{display:contents}
+  .brand{grid-area:brand;min-width:0}
+  .brand-sub,.brand-name{white-space:nowrap}
+  .search-wrap{grid-area:search}
+  .search-wrap input,.search-wrap input:focus{width:100%;min-height:44px}
+  #theme-toggle{grid-area:theme;min-width:44px;min-height:44px;padding:0 12px!important}
+  .lang-switch-mobile{grid-area:lang}
+  .lang-switch-mobile summary{min-height:44px;padding:0 14px}
+  .subnav-pills{padding:4px 18px 8px}
+  .pill{min-height:44px}
+}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1239173186536702" crossorigin="anonymous"></script>
 <link rel="icon" href="/logo.png" type="image/png">
@@ -1360,6 +1393,10 @@ window.addEventListener('scroll', () => {
   const btn = document.getElementById('top-btn');
   btn.style.display = h.scrollTop > 500 ? 'flex' : 'none';
 });
+(function(){ var el=document.querySelector('.subnav-pills'); if(!el) return;
+  function upd(){ el.classList.toggle('at-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 4); }
+  el.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); upd();
+})();
 document.getElementById('top-btn').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
 
 document.getElementById('cta-explore').addEventListener('click', () => {
