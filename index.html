@@ -9,7 +9,6 @@
 <link rel="author" href="https://madankc.com.np">
 <meta property="article:author" content="https://madankc.com.np">
 <meta property="article:publisher" content="https://thenepal.io">
-<meta name="google-site-verification" content="">
 
 <meta name="theme-color" content="#7E2A2A">
 <link rel="manifest" href="/manifest.json">
@@ -223,7 +222,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 #bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--maroon),var(--marigold));width:0;z-index:100;transition:width .08s linear;}
 
 /* top nav */
-.topnav{position:sticky;top:0;z-index:50;background:rgba(251,243,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);}
+.site-header{position:sticky;top:0;z-index:50}
+.topnav{position:relative;background:rgba(251,243,230,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);}
 .topnav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;max-width:1200px;margin:0 auto;gap:16px;}
 .brand{display:flex;align-items:center;gap:10px;}
 .brand-logo{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.9rem;}
@@ -445,7 +445,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{
 .challenge-bar{height:12px;border-radius:999px;background:var(--rule);overflow:hidden;}
 .challenge-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--maroon),var(--marigold));border-radius:999px;transition:width .35s ease;}
 .challenge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:22px;}
-.chal-chip{position:relative;background:var(--white);border:2px solid var(--rule);border-radius:10px;padding:12px 6px 8px;text-align:center;cursor:pointer;user-select:none;transition:border-color .18s ease, background .18s ease, transform .12s ease;}
+.chal-chip{font:inherit;color:inherit;width:100%;appearance:none;-webkit-appearance:none;position:relative;background:var(--white);border:2px solid var(--rule);border-radius:10px;padding:12px 6px 8px;text-align:center;cursor:pointer;user-select:none;transition:border-color .18s ease, background .18s ease, transform .12s ease;}
+.chal-chip:focus-visible{outline:3px solid var(--marigold-deep);outline-offset:2px}
 .chal-chip:hover{transform:translateY(-2px);border-color:var(--marigold-deep);}
 .chal-chip .chal-emoji{font-size:1.5rem;display:block;margin-bottom:4px;}
 .chal-chip .chal-name{font-size:.62rem;color:var(--ink-soft);line-height:1.2;display:block;}
@@ -603,7 +604,8 @@ footer{background:var(--maroon-dark);color:rgba(251,243,230,.85);padding:48px 0 
       <li aria-current="page" style="color:var(--ink-soft);">Complete Guide (22 Symbols)</li>
     </ol>
   </nav>
-  <nav class="topnav" role="navigation" aria-label="Main">
+  <header class="site-header">
+<nav class="topnav" role="navigation" aria-label="Main">
   <div class="topnav-inner">
     <a href="https://symbols.thenepal.io/" class="brand" aria-label="The Nepal — National Symbols Hub, home">
       <img src="/logo.png" width="42" height="42" alt="" style="border-radius:10px;display:block;flex:0 0 auto">
@@ -647,6 +649,7 @@ footer{background:var(--maroon-dark);color:rgba(251,243,230,.85);padding:48px 0 
     <button class="pill" data-cat="heritage" role="tab" aria-selected="false">Heritage</button>
   </div>
 </nav>
+</header>
 
 <main>
 
@@ -768,23 +771,23 @@ footer{background:var(--maroon-dark);color:rgba(251,243,230,.85);padding:48px 0 
       <h2>Explore by Category</h2>
     </div>
     <div class="category-grid">
-      <a class="cat-card cat-jump" data-cat="nature" href="#all-section">
+      <a class="cat-card cat-jump" aria-label="Nature &amp; Wildlife, 6 symbols" data-cat="nature" href="#all-section">
         <img src="/photos/national_animal_of_nepal.webp" alt="Nature and wildlife symbols of Nepal" loading="lazy" srcset="/photos/m/national_animal_of_nepal.webp 480w, /photos/l/national_animal_of_nepal.webp 1100w, /photos/national_animal_of_nepal.webp 2752w" sizes="(max-width: 600px) 90vw, 400px">
         <div class="cat-body"><div class="cat-count">6 Symbols</div><h3>Nature &amp; Wildlife</h3><p>Animal, bird, flower, tree, fish, butterfly</p></div>
       </a>
-      <a class="cat-card cat-jump" data-cat="culture" href="#all-section">
+      <a class="cat-card cat-jump" aria-label="Culture &amp; Identity, 9 symbols" data-cat="culture" href="#all-section">
         <img src="/photos/national_flag_nepal.webp" alt="Culture and identity symbols of Nepal" loading="lazy" style="background:var(--maroon-dark);" srcset="/photos/m/national_flag_nepal.webp 480w, /photos/l/national_flag_nepal.webp 1100w, /photos/national_flag_nepal.webp 2752w" sizes="(max-width: 600px) 90vw, 400px">
         <div class="cat-body"><div class="cat-count">9 Symbols</div><h3>Culture &amp; Identity</h3><p>Flag, anthem, language, dress, emblem &amp; more</p></div>
       </a>
-      <a class="cat-card cat-jump" data-cat="food" href="#all-section">
+      <a class="cat-card cat-jump" aria-label="Food &amp; Drink, 2 symbols" data-cat="food" href="#all-section">
         <img src="/photos/national_fruit_of_nepal.webp" alt="Food and drink symbols of Nepal" loading="lazy" srcset="/photos/m/national_fruit_of_nepal.webp 480w, /photos/l/national_fruit_of_nepal.webp 1100w, /photos/national_fruit_of_nepal.webp 2752w" sizes="(max-width: 600px) 90vw, 400px">
         <div class="cat-body"><div class="cat-count">2 Symbols</div><h3>Food &amp; Drink</h3><p>National fruit and national dish</p></div>
       </a>
-      <a class="cat-card cat-jump" data-cat="geography" href="#all-section">
+      <a class="cat-card cat-jump" aria-label="Geography, 3 symbols" data-cat="geography" href="#all-section">
         <img src="/photos/national_everest_of_nepal.webp" alt="Geography symbols of Nepal" loading="lazy" srcset="/photos/m/national_everest_of_nepal.webp 480w, /photos/l/national_everest_of_nepal.webp 1100w, /photos/national_everest_of_nepal.webp 2752w" sizes="(max-width: 600px) 90vw, 400px">
         <div class="cat-body"><div class="cat-count">3 Symbols</div><h3>Geography</h3><p>Monument, Everest, cave</p></div>
       </a>
-      <a class="cat-card cat-jump" data-cat="heritage" href="#all-section">
+      <a class="cat-card cat-jump" aria-label="Heritage, 2 symbols" data-cat="heritage" href="#all-section">
         <img src="/photos/national_museum_nepal.webp" alt="Heritage and economy symbols of Nepal" loading="lazy" srcset="/photos/m/national_museum_nepal.webp 480w, /photos/l/national_museum_nepal.webp 1100w, /photos/national_museum_nepal.webp 2752w" sizes="(max-width: 600px) 90vw, 400px">
         <div class="cat-body"><div class="cat-count">2 Symbols</div><h3>Heritage</h3><p>National museum, national currency</p></div>
       </a>
@@ -1176,7 +1179,7 @@ footer{background:var(--maroon-dark);color:rgba(251,243,230,.85);padding:48px 0 
         <div class="challenge-bar"><div class="challenge-bar-fill" id="chal-bar-fill"></div></div>
       </div>
     </div>
-    <div class="challenge-grid" id="challenge-grid"></div>
+    <div class="challenge-grid" id="challenge-grid" role="group" aria-label="Symbols you already know"></div>
     <div class="challenge-done-msg" id="challenge-done-msg">🎉 You know all 23 national symbols of Nepal! Certified Nepal symbols expert.</div>
     <button class="challenge-reset" id="challenge-reset" type="button">Reset progress</button>
   </div>
@@ -1716,14 +1719,17 @@ document.addEventListener('click', (e) => {
   }
 
   symbols.forEach(s => {
-    const chip = document.createElement('div');
+    const chip = document.createElement('button');
+    chip.type = 'button';
     chip.className = 'chal-chip' + (known.includes(s.id) ? ' checked' : '');
     chip.dataset.id = s.id;
-    chip.innerHTML = '<span class="chal-check">✓</span><span class="chal-emoji" aria-hidden="true">'+s.emoji+'</span><span class="chal-name">'+s.name+'</span>';
+    chip.setAttribute('aria-pressed', String(known.includes(s.id)));
+    chip.innerHTML = '<span class="chal-check" aria-hidden="true">✓</span><span class="chal-emoji" aria-hidden="true">'+s.emoji+'</span><span class="chal-name">'+s.name+'</span>';
     chip.addEventListener('click', () => {
       const i = known.indexOf(s.id);
       if(i === -1){ known.push(s.id); chip.classList.add('checked'); }
       else { known.splice(i,1); chip.classList.remove('checked'); }
+      chip.setAttribute('aria-pressed', String(i === -1));
       save();
       renderProgress();
     });
@@ -1732,7 +1738,7 @@ document.addEventListener('click', (e) => {
 
   document.getElementById('challenge-reset').addEventListener('click', () => {
     known = []; save();
-    grid.querySelectorAll('.chal-chip').forEach(c => c.classList.remove('checked'));
+    grid.querySelectorAll('.chal-chip').forEach(c => { c.classList.remove('checked'); c.setAttribute('aria-pressed','false'); });
     renderProgress();
   });
 
