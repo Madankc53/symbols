@@ -66,3 +66,5 @@
 /* The shared header scrolls away (not sticky), so page tables of contents stick to the very top. */
 .toc-desktop,.toc-mobile{top:0 !important}
 .nx-updated{max-width:880px;margin:24px auto 0;padding:0 24px;font:500 .78rem/1.4 'Inter','Noto Sans Devanagari',sans-serif;color:#5A4F40;text-align:center}
+/* Google auto ads must never be injected into the site header (one landed between the brand and the search bar and pushed it down) */
+.nx-header .google-auto-placed,.nx-header ins.adsbygoogle,.site-header .google-auto-placed,.site-header ins.adsbygoogle{display:none!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important}
