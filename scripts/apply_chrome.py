@@ -108,6 +108,7 @@ def process(f):
     # head
     add = head_tags(is_hub, s)
     if add: s = s.replace('</head>', '\n'.join(add) + '\n</head>', 1)
+    if '<body>' in s: s = s.replace('<body>', '<body class="google-anno-skip">', 1)
     if not is_hub:
         m = re.search(r'<body[^>]*>(\s*<a class="skip-link"[^>]*>[^<]*</a>)?', s)
         s = s[:m.end()] + '\n' + header(lang, slug) + s[m.end():]
